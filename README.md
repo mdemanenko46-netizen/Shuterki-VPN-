@@ -1,29 +1,34 @@
 # SHUTERKI VPN
 
-Android VPN client starter project.
+Android VPN client built with Kotlin, Jetpack Compose and the WireGuard tunnel library.
 
 ## Current status
 
-- Kotlin + Jetpack Compose Android project scaffold
-- Dark SHUTERKI VPN interface
-- Selectable server-location UI
-- Connection is intentionally disabled until a real VPN server is configured
+- SHUTERKI VPN Android interface
+- Real WireGuard tunnel integration
+- Android VPN permission prompt
+- Connect and disconnect controls
+- WireGuard configuration is entered in the app and kept in memory only
+- A working WireGuard server is still required; the app does not provide VPN servers by itself
 
-## Next development steps
+## Getting started
 
-1. Set up a VPN server with a responsible adult or administrator.
-2. Create a WireGuard peer configuration for each server.
-3. Integrate the official WireGuard Android tunnel library.
-4. Add Android VPN permission handling and real connection-state reporting.
-5. Build and test the APK.
+1. Build and install the Android app.
+2. Obtain a WireGuard client configuration from a VPN server you are authorized to use.
+3. Open SHUTERKI VPN and paste the complete configuration into the configuration field.
+4. Tap Connect and approve Android's VPN permission prompt.
+5. Tap Disconnect to stop the tunnel.
 
 ## Security
 
-Never commit WireGuard private keys, server passwords, or other secrets to GitHub. Keep private configuration out of the repository.
+- Never commit WireGuard configuration files, private keys, server passwords, or tokens to GitHub.
+- Do not share a configuration containing a `PrivateKey` or a peer's `PresharedKey`.
+- The app currently keeps the pasted configuration in memory for the current app session; avoid screenshots or sharing the screen while it is visible.
+- Use only VPN servers you own or have permission to use.
 
 ## Build
 
-Open the project in Android Studio and sync Gradle. The GitHub Actions workflow also checks whether the Android project builds.
+Open the project in Android Studio and sync Gradle, or use the GitHub Actions Android build workflow.
 
 - Package: `com.shuterki.vpn`
-- Version: `0.1.0`
+- Version: `0.2.0`
